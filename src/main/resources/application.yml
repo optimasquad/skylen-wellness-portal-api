@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: skylen-wellness-portal-api
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:h2:file:./data/skylendb;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  
+  # File Upload Configuration
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  
+  # Email Configuration (Gmail SMTP)
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${GMAIL_USERNAME:}
+    password: ${GMAIL_APP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# Server Configuration
+server:
+  port: 8080
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:skylen-wellness-portal-secret-key-2026-very-long-and-secure}
+  expiration: 86400000  # 24 hours in milliseconds
+
+# Application Credentials
+app:
+  auth:
+    username: skylen
+    password: skylenRocks@2026
+
+# Meta (Facebook/Instagram) API Configuration
+meta:
+  api:
+    base-url: https://graph.facebook.com/v18.0
+    access-token: ${META_ACCESS_TOKEN:}
+    page-id: ${META_PAGE_ID:}
+    instagram-account-id: ${META_INSTAGRAM_ACCOUNT_ID:}
+
+# WhatsApp Business API Configuration
+whatsapp:
+  api:
+    base-url: https://graph.facebook.com/v18.0
+    access-token: ${WHATSAPP_ACCESS_TOKEN:}
+    phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+
+# File Storage Configuration
+storage:
+  upload-dir: ${UPLOAD_DIR:./uploads}
+
+# Logging
+logging:
+  level:
+    com.skylen.wellness.portal: DEBUG
+    org.springframework.security: INFO

@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Kotlin
+*.class
+
+# Build output
+out/
+target/
+
+# H2 Database
+data/
+*.db
+*.trace.db
+*.lock.db
+
+# Uploads
+uploads/
+
+# Environment
+.env
+*.env
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
